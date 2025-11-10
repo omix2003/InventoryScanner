@@ -9,6 +9,17 @@ Rails.application.routes.draw do
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
 
+  # Inventory routes
+  get "inventory/scan", to: "inventory#scan", as: :inventory_scan
+  post "inventory/lookup", to: "inventory#lookup"
+  post "inventory/bulk_upload", to: "inventory#bulk_upload"
+  resources :inventory, only: [:show] do
+    member { post :adjust }
+  end
+
+  # Products routes (for JSON API)
+  resources :products, only: [:create]
+
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "inventory#scan"
 end
